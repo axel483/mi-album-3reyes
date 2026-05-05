@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Álbum 3 Reyes - Mundial 2026 (Normales + Escudos T + Repechaje E)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #0e2a1a 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 20px;
+        }
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+            color: #1a472a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.8rem;
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: normal;
+            color: #555;
+        }
+        .stats {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-left: 6px solid #ffc107;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 6px;
+        }
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 30px;
+            height: 24px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: #28a745;
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #1a472a;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #0e2a1a;
+            transform: scale(0.98);
+        }
+        .btn-reset {
+            background: #dc3545;
+        }
+        .btn-reset:hover {
+            background: #a71d2a;
+        }
+        .search-box {
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #ccc;
+            width: 200px;
+            font-size: 0.9rem;
+        }
+        .section {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: #e9ecef;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-bottom: 15px;
+            color: #1a472a;
+            border-left: 5px solid #ffc107;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 5px;
+            background: #fefefe;
+            border-radius: 20px;
+        }
+        .sticker {
+            background: #f1f3f5;
+            border-radius: 16px;
+            text-align: center;
+            padding: 12px 5px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            word-break: keep-all;
+        }
+        .sticker.owned {
+            background: #c8e6d9;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .sticker.missing {
+            background: #ffe6e6;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .sticker:active {
+            transform: scale(0.96);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.7rem;
+            color: #888;
+        }
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                gap: 8px;
+                max-height: 40vh;
+            }
+            .sticker {
+                padding: 8px 3px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        ⚽ Álbum 3 Reyes - Mundial 2026
+        <small>🇵🇪 584 normales + 48 escudos + 67 repechaje = 699 figuras</small>
+    </h1>
+
+    <!-- Estadísticas globales -->
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-number" id="totalCount">0</span>
+            <span class="stat-label">Total figuritas</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="ownedCount">0</span>
+            <span class="stat-label">✋ Tengo</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="missingCount">0</span>
+            <span class="stat-label">❌ Me faltan</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="percentage">0%</span>
+            <span class="stat-label">Completado</span>
+        </div>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill">0%</div>
+    </div>
+
+    <div class="controls">
+        <div class="filter-buttons">
+            <button id="filterAllBtn">📋 Todas</button>
+            <button id="filterOwnedBtn">✅ Tengo</button>
+            <button id="filterMissingBtn">❌ Me faltan</button>
+        </div>
+        <div>
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Buscar: 45, T-12, E-5, 584...">
+            <button id="resetBtn" class="btn-reset">🗑️ Reiniciar todo</button>
+        </div>
+    </div>
+
+    <!-- SECCIÓN NORMALES -->
+    <div class="section">
+        <div class="section-title">📋 Figuritas normales (1 al 584)</div>
+        <div id="normalesGrid" class="grid"></div>
+    </div>
+
+    <!-- SECCIÓN ESCUDOS TROQUELADOS -->
+    <div class="section">
+        <div class="section-title">🛡️ Escudos troquelados (T-1 al T-48)</div>
+        <div id="escudosGrid" class="grid"></div>
+    </div>
+
+    <!-- SECCIÓN REPECHAJE -->
+    <div class="section">
+        <div class="section-title">🔄 Repechaje (E-1 al E-67)</div>
+        <div id="repechajeGrid" class="grid"></div>
+    </div>
+
+    <div class="footer">
+        💡 Haz clic en cada figurita para alternar entre ✅ Tengo / ❌ Falta.<br>
+        Los filtros y la búsqueda afectan todas las secciones. Datos guardados automáticamente.
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // CONFIGURACIÓN: 584 normales (1..584) + 48 escudos (T-1..T-48) + 67 repechaje (E-1..E-67)
+    // --------------------------------------------------------------
+    const NORMAL_COUNT = 584;
+    const SHIELD_COUNT = 48;
+    const REPECH_COUNT = 67;   // Nuevo: E-1 al E-67
+
+    // IDs para cada sección
+    const normalesIds = [];
+    for (let i = 1; i <= NORMAL_COUNT; i++) {
+        normalesIds.push(i.toString());
+    }
+    const escudosIds = [];
+    for (let i = 1; i <= SHIELD_COUNT; i++) {
+        escudosIds.push(`T-${i}`);
+    }
+    const repechajeIds = [];
+    for (let i = 1; i <= REPECH_COUNT; i++) {
+        repechajeIds.push(`E-${i}`);
+    }
+
+    // Estados independientes para cada sección
+    let normalesState = new Array(NORMAL_COUNT).fill(false);   // true = tengo
+    let escudosState = new Array(SHIELD_COUNT).fill(false);
+    let repechajeState = new Array(REPECH_COUNT).fill(false);
+
+    // Filtro y búsqueda
+    let currentFilter = 'all';   // 'all', 'owned', 'missing'
+    let searchTerm = '';
+
+    // DOM elements
+    const normalesGrid = document.getElementById('normalesGrid');
+    const escudosGrid = document.getElementById('escudosGrid');
+    const repechajeGrid = document.getElementById('repechajeGrid');
+    const totalCountSpan = document.getElementById('totalCount');
+    const ownedCountSpan = document.getElementById('ownedCount');
+    const missingCountSpan = document.getElementById('missingCount');
+    const percentageSpan = document.getElementById('percentage');
+    const progressFill = document.getElementById('progressFill');
+
+    const TOTAL_STICKERS = NORMAL_COUNT + SHIELD_COUNT + REPECH_COUNT; // 584+48+67 = 699
+
+    // Persistencia: combinar los tres arrays en uno solo
+    function getCombinedState() {
+        return [...normalesState, ...escudosState, ...repechajeState];
+    }
+
+    function setCombinedState(combined) {
+        if (combined.length === TOTAL_STICKERS) {
+            normalesState = combined.slice(0, NORMAL_COUNT);
+            escudosState = combined.slice(NORMAL_COUNT, NORMAL_COUNT + SHIELD_COUNT);
+            repechajeState = combined.slice(NORMAL_COUNT + SHIELD_COUNT);
+        }
+    }
+
+    function loadData() {
+        const saved = localStorage.getItem('album3Reyes699_completo');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length === TOTAL_STICKERS) {
+                    setCombinedState(parsed);
+                }
+            } catch(e) {}
+        }
+        updateStatsAndRender();
+    }
+
+    function saveData() {
+        const combined = getCombinedState();
+        localStorage.setItem('album3Reyes699_completo', JSON.stringify(combined));
+    }
+
+    // Alternar estado a partir del índice absoluto (0 = primera normal, hasta TOTAL-1)
+    function toggleSticker(absoluteIndex) {
+        if (absoluteIndex < NORMAL_COUNT) {
+            normalesState[absoluteIndex] = !normalesState[absoluteIndex];
+        } else if (absoluteIndex < NORMAL_COUNT + SHIELD_COUNT) {
+            const escudoIndex = absoluteIndex - NORMAL_COUNT;
+            escudosState[escudoIndex] = !escudosState[escudoIndex];
+        } else {
+            const repechIndex = absoluteIndex - NORMAL_COUNT - SHIELD_COUNT;
+            repechajeState[repechIndex] = !repechajeState[repechIndex];
+        }
+        saveData();
+        updateStatsAndRender();
+    }
+
+    function resetAll() {
+        if (confirm('⚠️ ¿Seguro que quieres marcar TODAS las figuritas como "Me faltan"? Se perderá tu progreso.')) {
+            normalesState.fill(false);
+            escudosState.fill(false);
+            repechajeState.fill(false);
+            saveData();
+            updateStatsAndRender();
+        }
+    }
+
+    function updateStatsAndRender() {
+        const ownedNormales = normalesState.filter(v => v === true).length;
+        const ownedEscudos = escudosState.filter(v => v === true).length;
+        const ownedRepech = repechajeState.filter(v => v === true).length;
+        const owned = ownedNormales + ownedEscudos + ownedRepech;
+        const missing = TOTAL_STICKERS - owned;
+        const percent = TOTAL_STICKERS === 0 ? 0 : Math.round((owned / TOTAL_STICKERS) * 100);
+
+        ownedCountSpan.innerText = owned;
+        missingCountSpan.innerText = missing;
+        totalCountSpan.innerText = TOTAL_STICKERS;
+        percentageSpan.innerText = `${percent}%`;
+        progressFill.style.width = `${percent}%`;
+        progressFill.innerText = `${percent}%`;
+
+        // Renderizar cada grid
+        renderGrid(normalesGrid, normalesIds, normalesState, 0);
+        renderGrid(escudosGrid, escudosIds, escudosState, NORMAL_COUNT);
+        renderGrid(repechajeGrid, repechajeIds, repechajeState, NORMAL_COUNT + SHIELD_COUNT);
+    }
+
+    // Función genérica para renderizar una grid
+    function renderGrid(container, idsArray, stateArray, startAbsoluteIndex) {
+        container.innerHTML = '';
+
+        // Aplicar filtro y búsqueda
+        let indicesToShow = [];
+        for (let i = 0; i < idsArray.length; i++) {
+            const owns = stateArray[i];
+            if (currentFilter === 'owned' && !owns) continue;
+            if (currentFilter === 'missing' && owns) continue;
+
+            const stickerCode = idsArray[i];
+            if (searchTerm !== '') {
+                const term = searchTerm.trim().toLowerCase();
+                if (!stickerCode.toLowerCase().includes(term)) continue;
+            }
+            indicesToShow.push(i);
+        }
+
+        for (let idx of indicesToShow) {
+            const owns = stateArray[idx];
+            const code = idsArray[idx];
+            const absoluteIndex = startAbsoluteIndex + idx;
+            const div = document.createElement('div');
+            div.className = `sticker ${owns ? 'owned' : 'missing'}`;
+            div.innerText = code;
+            div.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSticker(absoluteIndex);
+            });
+            container.appendChild(div);
+        }
+
+        if (indicesToShow.length === 0) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.style.gridColumn = '1 / -1';
+            emptyMsg.style.textAlign = 'center';
+            emptyMsg.style.padding = '20px';
+            emptyMsg.style.color = '#999';
+            emptyMsg.innerText = '😅 No hay figuritas que coincidan.';
+            container.appendChild(emptyMsg);
+        }
+    }
+
+    function bindEvents() {
+        document.getElementById('filterAllBtn').addEventListener('click', () => {
+            currentFilter = 'all';
+            updateStatsAndRender();
+        });
+        document.getElementById('filterOwnedBtn').addEventListener('click', () => {
+            currentFilter = 'owned';
+            updateStatsAndRender();
+        });
+        document.getElementById('filterMissingBtn').addEventListener('click', () => {
+            currentFilter = 'missing';
+            updateStatsAndRender();
+        });
+        document.getElementById('resetBtn').addEventListener('click', resetAll);
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            updateStatsAndRender();
+        });
+    }
+
+    function init() {
+        bindEvents();
+        loadData();
+    }
+
+    init();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('Service Worker registrado', reg))
+        .catch(err => console.error('Error al registrar SW', err));
+    });
+  }
+</script>
+</body>
+</html>
